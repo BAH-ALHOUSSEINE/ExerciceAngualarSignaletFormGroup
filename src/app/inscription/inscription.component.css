@@ -1,0 +1,30 @@
+.toolbarpadding {
+    flex: auto;
+}
+
+.example-container {
+    width: auto;
+    height: 200px;
+    margin: 0px;
+    border: 1px solid #555;
+    /* The background property is added to clearly distinguish the borders between drawer and main
+     content */
+    background: #eee;
+}
+
+.btn-green {
+    background-color: #4caf50 !important;
+    color: white !important;
+    font-weight: 500;
+    border-radius: 8px;
+    width: 30%;
+}
+
+.btn-green:hover {
+    background-color: #43a047 !important;
+
+}
+
+.hoverliste:hover {
+    display: none;
+}

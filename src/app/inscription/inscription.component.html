@@ -1,0 +1,68 @@
+<mat-toolbar color="primary">
+
+    <button [matMenuTriggerFor]="menu" mat-icon-button matMiniFab aria-label="Example icon button with a menu icon">
+        <mat-icon>menu</mat-icon>
+    </button>
+
+    <mat-menu #menu="matMenu">
+        <button mat-menu-item>
+            <mat-icon>dialpad</mat-icon>
+            <span>Redial</span>
+        </button>
+        <button mat-menu-item disabled>
+            <mat-icon>voicemail</mat-icon>
+            <span>Check voice mail</span>
+        </button>
+        <button mat-menu-item>
+            <mat-icon>notifications_off</mat-icon>
+            <span>Disable alerts</span>
+        </button>
+    </mat-menu>
+    <span class="toolbarpadding"></span>
+    <button mat-button> Connexion </button>
+    <button mat-raised-button color="accent"> Inscription </button>
+</mat-toolbar>
+
+<mat-drawer-container class="example-container">
+    <mat-drawer mode="side" opened="true">
+        <mat-nav-list>
+            <mat-list-item>
+                <button mat-raised-button class="btn-green">Profile</button>
+            </mat-list-item>
+            <mat-list-item>
+                <button mat-raised-button class="btn-green">Contact</button>
+            </mat-list-item>
+            <mat-list-item>
+                <button mat-raised-button class="btn-green">Documents</button>
+            </mat-list-item>
+        </mat-nav-list>
+    </mat-drawer>
+
+    <mat-drawer-content>Main content</mat-drawer-content>
+</mat-drawer-container>
+
+
+
+<form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+    <label for="fname">First name:</label><br>
+    <input type="text" id="fname" formControlName="nom"><br>
+
+    <label for="lname">Last name:</label><br>
+    <input type="text" id="lname" formControlName="prenom"><br><br>
+
+    <label for="email">Email:</label><br>
+    <input type="email" id="email" formControlName="email"><br><br>
+
+    <label for="datenaissance">Date de naissance:</label><br>
+    <input type="date" id="datenaissance" formControlName="datenaissance"><br><br>
+    <button type="submit" [disabled]="loginForm.invalid">Submit</button>
+</form>
+<button (click)="test()">Button test signal</button><br>
+<button>{{resultat()}}</button>
+
+
+<p>Menu selectioner</p>
+
+@for (item of selectedMenu; track $index) {
+<p>vous avez selectionner : {{item | uppercase}}</p>
+}
